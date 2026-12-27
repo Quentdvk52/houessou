@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Calendar, MapPin, Play } from 'lucide-react';
+import { Calendar, MapPin, Navigation, Play } from 'lucide-react';
 import { MotionConfig, motion } from 'motion/react';
 import { AmbientBackdrop } from './components/AmbientBackdrop.jsx';
 import { AudioPlayer } from './components/AudioPlayer.jsx';
@@ -9,6 +9,8 @@ import { PortraitFrame } from './components/PortraitFrame.jsx';
 import { Preloader } from './components/Preloader.jsx';
 
 const GPS_URL = 'https://maps.app.goo.gl/Qwv9prwKqxnw2eUD8';
+const GPS_EMBED_URL =
+  'https://maps.google.com/maps?q=6.3917154,2.367636+(%C3%89glise%20Marie%20Auxiliatrice%20de%20M%C3%A8nontin)&hl=fr&z=16&output=embed';
 const PRAYERS_WHATSAPP_URL = 'https://wa.me/22997776055';
 const STUDIO_WHATSAPP_URL = 'https://wa.me/22948494906';
 
@@ -250,6 +252,30 @@ export default function App() {
                 Dimanche 27 décembre 2026 à 11h00 en l’Église Marie Auxiliatrice de
                 Mènontin
               </p>
+
+              <div className="ceremony-map">
+                <iframe
+                  title="Localisation GPS — Église Marie Auxiliatrice de Mènontin"
+                  src={GPS_EMBED_URL}
+                  className="ceremony-map__iframe"
+                  loading="lazy"
+                  referrerPolicy="no-referrer-when-downgrade"
+                  tabIndex={-1}
+                  aria-hidden="true"
+                />
+                <a
+                  href={GPS_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="ceremony-map__overlay"
+                  aria-label="Ouvrir l’itinéraire GPS vers l’Église Marie Auxiliatrice de Mènontin sur Google Maps"
+                >
+                  <span className="ceremony-map__badge">
+                    <Navigation size={15} aria-hidden="true" />
+                    <span>Église Marie Auxiliatrice de Mènontin · Cliquer pour y aller</span>
+                  </span>
+                </a>
+              </div>
 
               <div className="ceremony-card__action">
                 <a
